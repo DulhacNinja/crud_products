@@ -3,30 +3,22 @@ function extractFilter() {
     const filterInputElm = document.getElementById('filterInput');
     // https://stackoverflow.com/questions/11563638/how-do-i-get-the-value-of-text-input-field-using-javascript
     const filter = filterInputElm.value;
-    if(filter){
+    if (filter) {
         return filter;
     }
     return false;
 }
 
-
-
 // for now limit is global
 limit = 5;
 globalPageData = '';
+globalCurrPage = 1;
 globalFilter = false;
 
 function fetchTable(page) {
-    // if we're truing to fetch page 0, that means, page 1 has failed, cause it's empty
-    if (page <= 0) {
-        alert("PAGE 0 HAS BEEN REACHED, THERE AREN'T ANY PRODUCTS ON BACKEND DB");
-        return;
-    }
 
-    // get filter text from input box
-    globalFilter = extractFilter();
-
-    if (filter) {
+    // globalFilter gets set whenver extractFilter is triggered on evnet handler on button
+    if (globalFilter) {
         var url = `/api/products?page=${page}&limit=${limit}&filter=${globalFilter}`
     }
     else {
@@ -37,15 +29,28 @@ function fetchTable(page) {
             globalPageData = pageData;
             // if current page returns error, that means it's empty, go back one page
             if (globalPageData.hasOwnProperty('error')) {
-                fetchTable(page - 1);
+                console.log('page error');
+
+                // display empty page
+                if (globalCurrPage <= 1) {
+                    // display blank table idk
+                    renderEmptyTable();
+                    return;
+                }
+                // if the page is empty but the index of the page is greater than 1, go to prev page
+                globalCurrPage = globalCurrPage - 1;
+                fetchTable(globalCurrPage);
             }
             // if it doesn't return error, it's fine to render it
             else {
+                globalCurrPage = pageData['page'];
                 renderTable(pageData);
             }
         })
 }
 
-// DON'T FORGET TO ADD EVENT HANDLER TO BUTTON TO CALL FETCH TABLE
 
-fetchTable(1);
+const searchButtonElm = document.querySelector('button')
+// if button is pressed, first update the filter form input field, then fetch page
+searchButtonElm.addEventListener('click', e => { globalFilter = extractFilter(); fetchTable(globalCurrPage) });
+fetchTable(globalCurrPage);

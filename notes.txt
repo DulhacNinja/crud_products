@@ -11,9 +11,7 @@ drop database <name>;
 to use the db:
 use crud_products_db;
 
-1. filter input server-side cause we the goats
-1.5 add filer to page endpoint
-2. handle cases when page is empty (what if you filter by something that doesn't exist)
+
 2. form for adding product
 3. maybe use for pagination
 4. when returning the products in page, return only the link to the image, not the whole image

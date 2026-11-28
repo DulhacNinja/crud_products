@@ -14,7 +14,7 @@ function createTableEntry(prod) {
     trElm.innerHTML = elmData;
 
     // for every field of the product, make it clickable and redirect to GET prod id
-    for(let i = 0; i < trElm.children.length; i++){
+    for (let i = 0; i < trElm.children.length; i++) {
         trElm.children[i].addEventListener('click', e => redirectViewShow(prod));
     }
 
@@ -30,7 +30,6 @@ function createTableEntry(prod) {
 function renderTable(pageData) {
 
     const tableElm = document.querySelector("table");
-    const paginationElm = document.querySelector("nav");
 
     tableElm.innerHTML = `        
         <thead>
@@ -38,10 +37,6 @@ function renderTable(pageData) {
         <tbody>
         </tbody>
         `;
-    paginationElm.innerHTML = `
-        <ul class="pagination">
-        </ul>
-    `;
 
 
     // render table header
@@ -56,6 +51,8 @@ function renderTable(pageData) {
         <!-- <th scope="col">Description</th> -->
     </tr>
     `
+
+    // this means I gotta display an empty table
 
     // render table body
     const products = pageData['products'];
@@ -72,4 +69,27 @@ function renderTable(pageData) {
 
 function redirectViewShow(product) {
     window.location.href = `/show?id=${product['id']}`;
+}
+
+function renderEmptyTable() {
+
+    const tableElm = document.querySelector("table");
+
+    tableElm.innerHTML = `        
+        <thead>
+        </thead>
+        <tbody>
+        </tbody>
+        `;
+
+    const navElm = document.querySelector("nav");
+
+    navElm.innerHTML = `
+        <ul class="pagination">
+        </ul>
+    `;
+
+    const paginationElm = document.getElementById("countText");
+    paginationElm.innerHTML = `There are no elements to be displayed!`
+
 }

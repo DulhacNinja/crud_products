@@ -1,20 +1,20 @@
 // id of the product to be deleted, it should show a modal
 function createDeleteButton(product) {
-  var deleteElm = document.createElement('td');
-  deleteElm.innerHTML = `
+    var deleteElm = document.createElement('td');
+    deleteElm.innerHTML = `
 <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#exampleModalLive">
 Delete
 </button>`
 
-  deleteElm.addEventListener('click', e => renderDeleteModal(product));
-  return deleteElm;
+    deleteElm.addEventListener('click', e => renderDeleteModal(product));
+    return deleteElm;
 }
 
 
 // shows the modal on screen and adds event listener to "delete" button
 function renderDeleteModal(product) {
-  const modalElm = document.querySelector('.myModal');
-  modalElm.innerHTML = `
+    const modalElm = document.querySelector('.myModal');
+    modalElm.innerHTML = `
     <!-- https://www.w3schools.com/bootstrap/bootstrap_modal.asp -->
     <!-- Modal -->
     <div id="exampleModalLive" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLiveLabel"
@@ -40,24 +40,31 @@ function renderDeleteModal(product) {
     </div>
  `
 
-  const modalBodyElm = document.querySelector('.modal-body');
-  modalBodyElm.innerHTML = `<p>Are you sure you want to delete ${product['name']}</p>`
+    const modalBodyElm = document.querySelector('.modal-body');
+    modalBodyElm.innerHTML = `<p>Are you sure you want to delete ${product['name']}</p>`
 
-  const modalFooterElm = document.querySelector('.modal-footer');
+    const modalFooterElm = document.querySelector('.modal-footer');
 
-  const modalDeleteElm = modalFooterElm.querySelectorAll('button')[1];
-  modalDeleteElm.addEventListener('click', e => deleteProduct(product));
+    const modalDeleteElm = modalFooterElm.querySelectorAll('button')[1];
+    modalDeleteElm.addEventListener('click', e => deleteProduct(product));
 
 }
 
 
 // first create function to add functionality to the "delete" button
 function deleteProduct(product) {
-  fetch(`/api/products?id=${product['id']}`, { method: 'DELETE' })
-    .then(res => res.json())
-    .then(data => alert(`deleted prod id=${data['id']}`));
-  
-// refetch page
+    fetch(`/api/products?id=${product['id']}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.hasOwnProperty('error')) {
+                alert(`ERROR: ${data['error']}`)
+            }
+            else {
+                alert(`deleted prod id=${data['id']}`)
+            }
+        });
+
+    // refetch page
     fetchTable(globalPageData['page']);
 
 }

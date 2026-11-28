@@ -3,24 +3,24 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Product listing</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
-    <script src="/javascript/editButton.js"></script>
-    <script src="/javascript/deleteModal.js"></script>
-    <script src="/javascript/pagination.js"></script>
-    <script src="/javascript/table.js"></script>
-    <script src="/index.js"></script>
 </head>
 
 <body>
-    <div class="input-group col-xs-4">
-        <input id="filterInput" type="text" class="form-control" placeholder="Search that doesn't do anything yet">
+    <div class="jumbotron text-center">
+        <h2>Products so great they deserve a jumbotron</h2>
+        <!-- <p>Resize this responsive page to see the effect!</p> -->
+    </div>
+    <div class="input-group col-xs-6">
+        <input id="filterInput" type="text" class="form-control" placeholder="Search">
         <div class="input-group-btn">
-            <button class="btn btn-default">
+            <button id="searchButton" class="btn btn-default">
                 <i class="glyphicon glyphicon-search"></i>
+                Update Filter
             </button>
         </div>
     </div>
@@ -42,5 +42,11 @@
     </div>
 
 </body>
+
+<script src="/javascript/editButton.js"></script>
+<script src="/javascript/deleteModal.js"></script>
+<script src="/javascript/pagination.js"></script>
+<script src="/javascript/table.js"></script>
+<script src="/index.js"></script>
 
 </html>

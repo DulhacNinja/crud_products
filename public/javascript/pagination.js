@@ -24,6 +24,12 @@ function createPaginationEntry(text, page, disabled = false, active = false) {
 // overwrite pagination component with data from fresh GET page
 function renderPagination(pageData) {
 
+    const navElm = document.querySelector("nav");
+
+    navElm.innerHTML = `
+        <ul class="pagination">
+        </ul>
+    `;
     // variables from the GET page response
     const limit = pageData['limit'];
     const curPage = pageData['page'];
@@ -66,10 +72,10 @@ function renderPagination(pageData) {
 
 }
 
-function renderCountText(limit, curPage, totalProducts, curProducts){
-    var firstIndex = limit * (curPage-1) + 1;
-    var lastIndex = limit * (curPage-1) + curProducts;
-    
+function renderCountText(limit, curPage, totalProducts, curProducts) {
+    var firstIndex = limit * (curPage - 1) + 1;
+    var lastIndex = limit * (curPage - 1) + curProducts;
+
     const paginationElm = document.getElementById("countText");
     paginationElm.innerHTML = `Displaying ${firstIndex} to ${lastIndex} out of ${totalProducts}`
 
