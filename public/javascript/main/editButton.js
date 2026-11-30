@@ -2,7 +2,7 @@
 function createEditButton(product) {
     var editElm = document.createElement('td');
     editElm.innerHTML = `
-<button type="button" class="btn btn-success"">
+<button type="button" class="btn btn-primary"">
 Edit
 </button>`
     // it should only trigger the edit button event

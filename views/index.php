@@ -41,12 +41,16 @@
 
     </div>
 
+    <button type="button" class="btn btn-success" onclick="window.location.href = '/edit'">
+        Create
+    </button>
+
 </body>
 
-<script src="/javascript/editButton.js"></script>
-<script src="/javascript/deleteModal.js"></script>
-<script src="/javascript/pagination.js"></script>
-<script src="/javascript/table.js"></script>
-<script src="/index.js"></script>
+<script src="/javascript/main/editButton.js"></script>
+<script src="/javascript/main/deleteModal.js"></script>
+<script src="/javascript/main/pagination.js"></script>
+<script src="/javascript/main/table.js"></script>
+<script src="/javascript/main/index.js"></script>
 
 </html>

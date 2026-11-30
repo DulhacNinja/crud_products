@@ -4,7 +4,7 @@ describe products;
 
 INSERT INTO products (name, description, price, isInStock)
 VALUES
-    ('wine', 'fermented grape juice that makes you fancy and drunk', 1500, true),
+    ("__begins with space", 'fermented grape juice that makes you fancy and drunk', 1500, true),
     ('water', 'liquid that keeps you alive', 100, true),
     ('coffee', 'liquid that makes you wake up', 350, true),
     ('whiskey', 'liquid that makes you drunk, but slower and more expensive', 4500, false),
