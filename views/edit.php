@@ -1,5 +1,25 @@
 <!doctype html>
 <html>
+    <!-- https://youtu.be/VElnT8EoEEM?si=JQddUT4LjYh37y2M -->
+    <style>
+        .image-preview{
+            width: 300px;
+            min-height: 100px;
+            border: 2px solid #dddddd;
+            margin-top: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #cccccc;
+        }
+
+        .image-preview__image{
+            display: none;
+            width: 100%;
+        }
+    </style>
 
 <head>
     <meta charset="utf-8">
@@ -38,6 +58,10 @@
             <div class="form-group">
                 <label>Image (PNG or JPEG)</label>
                 <input type="file" name="image" id="image">
+                <div class="image-preview" id="imagePreview">
+                    <img src="" alt="Image Preview " class="image-preview__image">
+                    <span class="image-preview__default-text">Image Preview</span>
+                </div>
             </div>
             <!-- https://stackoverflow.com/questions/62069227/how-can-i-make-my-bootstrap-date-picker-work-and-is-there-an-official-bootstra -->
             <label>Availability Date</label>
