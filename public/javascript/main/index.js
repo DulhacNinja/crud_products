@@ -10,7 +10,7 @@ function extractFilter() {
 }
 
 // for now limit is global
-limit = 2;
+limit = 5;
 globalPageData = '';
 globalCurrPage = 1;
 globalFilter = false;

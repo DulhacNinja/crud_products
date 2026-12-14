@@ -1,25 +1,46 @@
+<?php
+use src\services\ProductsService;
+use src\StatusCodes;
+
+$prodService = new ProductsService();
+
+if (isset($_GET['id'])) {
+    $id = intval($_GET["id"]);
+    try {
+        $product = $prodService->getByID($id);
+    } catch (Exception $e) {
+        // this should be a 404 screen, but just a message is fine for now
+        http_response_code(StatusCodes::HTTP_NOT_FOUND);
+        echo "{ \"error\" : \"{$e->getMessage()}\"}";
+        die();
+    }
+}
+
+?>
+
+
 <!doctype html>
 <html>
-    <!-- https://youtu.be/VElnT8EoEEM?si=JQddUT4LjYh37y2M -->
-    <style>
-        .image-preview{
-            width: 300px;
-            min-height: 100px;
-            border: 2px solid #dddddd;
-            margin-top: 15px;
+<!-- https://youtu.be/VElnT8EoEEM?si=JQddUT4LjYh37y2M -->
+<style>
+    .image-preview {
+        width: 300px;
+        min-height: 100px;
+        border: 2px solid #dddddd;
+        margin-top: 15px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: #cccccc;
-        }
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #cccccc;
+    }
 
-        .image-preview__image{
-            display: none;
-            width: 100%;
-        }
-    </style>
+    .image-preview__image {
+        display: none;
+        width: 100%;
+    }
+</style>
 
 <head>
     <meta charset="utf-8">
@@ -79,11 +100,12 @@
             <div class="form-group">
                 <label><input type="checkbox" name="isInStock" id="isInStock"> Is in stock?</label>
             </div>
-            <button type="submit" class="btn btn-default">Submit</button>
+            <button type="button" class="btn btn-default" id="submit">Submit</button>
         </form>
     </div>
 
 </body>
+<script src="/javascript/edit/readForm.js"></script>
 <script src="/javascript/edit/populateForm.js"></script>
 <script src="/javascript/edit/index.js"></script>
 

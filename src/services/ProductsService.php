@@ -2,18 +2,18 @@
 
 namespace src\services;
 use src\models\Product;
-use src\repositories\ProductRepository;
+use src\repositories\ProductsRepository;
 use Exception;
 
 class ProductsService
 {
 
-    private ProductRepository $productRepository;
+    private ProductsRepository $productRepository;
 
     public function __construct()
     {
 
-        $this->productRepository = new ProductRepository();
+        $this->productRepository = new ProductsRepository();
     }
 
 

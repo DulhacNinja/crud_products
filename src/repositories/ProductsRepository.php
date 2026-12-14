@@ -3,7 +3,7 @@
 namespace src\repositories;
 use src\models\Product;
 
-class ProductRepository
+class ProductsRepository
 {
 
     private \PDO $conn;
@@ -127,6 +127,8 @@ class ProductRepository
         unset($data['id']);
         unset($data['image']);
 
+        $data['isInStock'] = $data['isInStock'] ? 1 : 0;
+
         $statement = $this->conn->prepare("
         INSERT INTO products (
             name, description, price, imagePath, 
@@ -138,7 +140,7 @@ class ProductRepository
                 :availabilityDate, :isInStock
             )
         ");
-
+        // dd($data);
         $statement->execute($data);
         $result = $statement->fetch();
         if ($result) {
@@ -161,6 +163,8 @@ class ProductRepository
         }
 
         $data = (array) $new_prod;
+        $data['isInStock'] = $data['isInStock'] ? 1 : 0;
+
         $imagePath = BASE_PATH . "/images/{$id}";
 
         // check if images are different

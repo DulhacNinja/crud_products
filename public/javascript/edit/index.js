@@ -1,4 +1,6 @@
 
+// variable for storing the product values from the form
+var globalData = {};
 
 // init datepicker
 $(document).ready(function () {
@@ -14,8 +16,13 @@ $(document).ready(function () {
 const id = document.querySelector('.id').attributes['product'].value;
 if (id == 'create') {
     console.log("creating a new product")
+    populateForm();
 }
 else {
     const url = `/api/products?id=${id}`;
-    fetch(url).then(res => res.json()).then(data => populateForm(data));
+    fetch(url).then(res => res.json()).then(data => { globalData = data; populateForm()});
 }
+
+// if submit button is pressed, read fields and send post request
+const submitElm = document.getElementById('submit');
+submitElm.addEventListener('click', e => readForm());

@@ -122,8 +122,7 @@ class ProductsController
         $errors = $this->validateRequestBody($data);
         if (!empty($errors)) {
             http_response_code(StatusCodes::HTTP_BAD_REQUEST);
-            $msg = implode("\n", $errors);
-            echo "{ \"error\" : \"$msg\"}";
+            echo json_encode(['errors' => $errors]);
             die();
         }
         // create product object
@@ -157,8 +156,7 @@ class ProductsController
         $errors = $this->validateRequestBody($data);
         if (!empty($errors)) {
             http_response_code(StatusCodes::HTTP_BAD_REQUEST);
-            $msg = implode("\n", $errors);
-            echo "{ \"error\" : \"$msg\"}";
+            echo json_encode(['errors' => $errors]);
             die();
         }
 
