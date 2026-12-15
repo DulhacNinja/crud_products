@@ -15,6 +15,10 @@ if (isset($_GET['id'])) {
         die();
     }
 }
+else{
+    echo "You didn't specify an id";
+    die();
+}
 
 ?>
 
@@ -23,6 +27,7 @@ if (isset($_GET['id'])) {
 <html>
 <!-- https://youtu.be/VElnT8EoEEM?si=JQddUT4LjYh37y2M -->
 <style>
+
     .image-preview {
         width: 300px;
         min-height: 100px;

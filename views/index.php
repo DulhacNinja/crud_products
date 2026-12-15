@@ -1,5 +1,7 @@
 <!doctype html>
 <html>
+<!-- i want the pagination controls and create button to be at the bottom of page -->
+
 
 <head>
     <meta charset="utf-8">
@@ -13,7 +15,6 @@
 <body>
     <div class="jumbotron text-center">
         <h2>Products so great they deserve a jumbotron</h2>
-        <!-- <p>Resize this responsive page to see the effect!</p> -->
     </div>
     <div class="input-group col-xs-6">
         <input id="filterInput" type="text" class="form-control" placeholder="Search">
@@ -31,20 +32,21 @@
         <tbody>
         </tbody>
     </table>
-    <h6 class="text-muted" id="countText"></h6>
-    <nav aria-label="Page navigation">
-        <ul class="pagination">
-        </ul>
-    </nav>
+    <div class="navigation">
+        <h6 class="text-muted" id="countText"></h6>
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+            </ul>
+        </nav>
 
-    <div class="myModal">
+        <div class="myModal">
 
+        </div>
+
+        <button type="button" class="btn btn-success" onclick="window.location.href = '/edit'">
+            Create
+        </button>
     </div>
-
-    <button type="button" class="btn btn-success" onclick="window.location.href = '/edit'">
-        Create
-    </button>
-
 </body>
 
 <script src="/javascript/main/editButton.js"></script>

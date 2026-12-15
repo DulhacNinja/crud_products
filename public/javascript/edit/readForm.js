@@ -38,16 +38,20 @@ function sendPost() {
         headers: {
             "Content-type": "application/json; charset=UTF-8"
         }
-    }).then((res) => res.json()).then(json => {
-        // alert('sent to backend')
-        if (json['errors']) {
-            alert(json['errors'])
-        }
-        else {
-            alert("successfully updated")
-            window.location.href = '/';
-        }
-    })
+    }).then(res =>{
+        res.json().then(
+            json =>{
+                if(res.ok){
+                    alert("successfully updated")
+                    window.location.href ='/';
+                }
+                else{
+                    alert(json['errors']);
+                }
+            }
+        );
+    }
+    )
 
 
 

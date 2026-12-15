@@ -54,15 +54,14 @@ function renderDeleteModal(product) {
 // first create function to add functionality to the "delete" button
 function deleteProduct(product) {
     fetch(`/api/products?id=${product['id']}`, { method: 'DELETE' })
-        .then(res => res.json())
-        .then(data => {
-            if (data.hasOwnProperty('error')) {
-                alert(`ERROR: ${data['error']}`)
+        .then(res => res.json().then(json => {
+            if (!res.ok) {
+                alert(`ERROR: ${json['error']}`)
             }
             else {
-                alert(`deleted prod id=${data['id']}`)
+                alert(`successfully deleted product`)
             }
-        });
+        }));
 
     // refetch page
     fetchTable(globalPageData['page']);
